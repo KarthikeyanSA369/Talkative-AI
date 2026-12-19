@@ -160,7 +160,7 @@ Through this project, I explored:
 
 ## 👨‍💻 Author
 
-**S. A. Karthikeyan**
+**Karthikeyan S A**
 
 Artificial Intelligence & Data Science Student
 
