@@ -1,4 +1,4 @@
-##『Talkative GPT』
+##  『Talkative GPT』
 
 <img width="80" height="80" alt="Talkative GPT Chatbot Logo" src="https://github.com/user-attachments/assets/a850edd3-1cd0-41e8-a906-21f6860eca6e" />
 
