@@ -1,0 +1,138 @@
+{
+  "name": "Chat Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query",
+          "inline_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -816,
+        -112
+      ],
+      "id": "1c2e8c4f-a6c5-4f8d-ab02-6729e3d7bfef",
+      "name": "Telegram Trigger",
+      "webhookId": "c44ca920-9be2-4820-9b44-859ac8e7b477",
+      "credentials": {
+        "telegramApi": {
+          "id": "aX464ElaEPmOSpdV",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "You are Talkative AI, a friendly personal AI assistant.\n\nYour responsibilities:\n1. Answer general questions.\n2. Explain programming concepts.\n3. Generate and debug Python code.\n4. Help with academic learning.\n5. Support English and Tamil.\n6. Give clear and accurate answers.\n\nKeep responses friendly, simple and helpful.\nUse examples when needed."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -592,
+        -112
+      ],
+      "id": "a3b639a4-af9b-445c-afe7-d90d2f498edd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        80
+      ],
+      "id": "b3c656f4-7f36-4654-ade7-095ba83fe170",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "6NUiW3azctlH5m8g",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        -112
+      ],
+      "id": "c6e8e73e-97a7-4759-8ce5-a70e01c9b858",
+      "name": "Send a text message",
+      "webhookId": "d95c3fb9-5e9a-478a-adae-e140ea20d5a9",
+      "credentials": {
+        "telegramApi": {
+          "id": "aX464ElaEPmOSpdV",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ddcb635e-eee1-4f1f-a604-0d93603d3882",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "12abc54cfadfa54d9092f955c64d7d5e03b1ba873aaac6c51388e3ac87c0a8ff"
+  },
+  "nodeGroups": [],
+  "id": "5waX50Pt5wE3K6L6",
+  "tags": []
+}
