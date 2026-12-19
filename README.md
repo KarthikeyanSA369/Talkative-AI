@@ -1,4 +1,4 @@
-# <img width="1984" height="793" alt="Talkative GPT Gradient Chatbot Logo" src="https://github.com/user-attachments/assets/42bf1851-b8da-4513-83ad-a39b96845cd7" />『Talkative GPT』
+# <img width="800" height="500" alt="Talkative GPT Gradient Chatbot Logo" src="https://github.com/user-attachments/assets/42bf1851-b8da-4513-83ad-a39b96845cd7" />『Talkative GPT』
 <img width="80" height="80" alt="Talkative GPT Chatbot Logo" src="https://github.com/user-attachments/assets/a850edd3-1cd0-41e8-a906-21f6860eca6e" />
 
 ### Your Personal AI Assistant on Telegram
